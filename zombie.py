@@ -35,6 +35,8 @@ class Zombie:
         self.frame = random.randint(0, 9)
         self.dir = random.choice([-1, 1])
         self.hit_ball_count = 0
+        self.size_x = 200
+        self.size_y = 200
 
     def update(self):
         dt = game_framework.frame_time
@@ -51,15 +53,15 @@ class Zombie:
         if self.dir < 0:
             image.composite_draw(0, 'h', self.x, self.y, 200, 200)
         else:
-            image.draw(self.x, self.y, 200, 200)
+            image.draw(self.x, self.y, self.size_x, self.size_y)
         draw_rectangle(*self.get_bb())
 
     def handle_collision(self, group, other):
         if group == 'zombie:ball':
             self.hit_ball_count+=1
             if self.hit_ball_count == 1:
-                # self.draw(self.x, self.y, 200/2, 200/2)
-                pass
+                self.size_x/=2
+                self.size_y/=2
             elif self.hit_ball_count == 2:
                 game_world.remove_object(self)
     
