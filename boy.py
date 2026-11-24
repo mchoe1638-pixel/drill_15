@@ -134,7 +134,10 @@ class Boy:
     def handle_collision(self, group, other):
         if group == "boy:ball":
             self.ball_count += 1
-
+        if group == "boy:zombie":
+            game_framework.quit()
+            return
+        
     def on_enter_IDLE(self):
         self.states['IDLE'].enter(self)
 
@@ -185,10 +188,6 @@ class Boy:
         elif self.state == 'RUN':
             self.dir = 0
             self.stop_run()
-
-    def handle_collision(self, group, other):
-        if group == "boy:ball":
-            self.ball_count += 1
 
     def update(self):
         self.states[self.state].do(self)
