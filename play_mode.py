@@ -30,7 +30,7 @@ def init():
     global grass
     global zombies
 
-    balls = [Ball(random.randint(60, 1600-100), 60, 0) for _ in range(30)]
+    balls = [Ball(random.randint(60, 1600-100), 60, 0) for _ in range(0)]
     game_world.add_objects(balls, 1)
 
     boy = Boy()
@@ -48,7 +48,8 @@ def init():
     game_world.add_collision_pair('grass:ball', grass, None)
     for zombie in zombies:
         game_world.add_collision_pair('zombie:ball', zombie, None)
-    game_world.add_collision_pair('zombie:boy', None, boy)
+    for ball in balls:
+        game_world.add_collision_pair('zombie:ball', None, ball)
 
     
 
