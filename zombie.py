@@ -62,6 +62,7 @@ class Zombie:
             if self.hit_ball_count == 1:
                 self.size_x/=2
                 self.size_y/=2
+                self.y -= 50
             elif self.hit_ball_count == 2:
                 game_world.remove_object(self)
     
