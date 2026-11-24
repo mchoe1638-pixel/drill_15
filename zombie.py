@@ -34,10 +34,15 @@ class Zombie:
         self.x, self.y = random.randint(MIN_X, MAX_X), 150
         self.frame = random.randint(0, 9)
         self.dir = random.choice([-1, 1])
+        self.hit_ball_count = 0
 
     def handle_collision(self, group, other):
         if group == 'zombie:ball':
-            game_world.remove_object(self)
+            self.hit_ball_count+=1
+            if self.hit_ball_count == 1:
+                pass
+            if self.hit_ball_count == 2:
+                game_world.remove_object(self)
 
     def update(self):
         dt = game_framework.frame_time
